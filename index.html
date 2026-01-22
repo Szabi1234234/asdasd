@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body id="body">
+    <h1>tudáspróba</h1>
+    <form action="index.html">
+        <h2>hány éves a pg?</h2>
+        <input type="radio" name="pg" id="pg1" value="pg1">
+        <label for="pg">800</label>
+        <input type="radio" name="pg" id="pg2" value="pg2">
+        <label for="pg">150</label>
+        <input type="radio" name="pg" id="pg3" value="pg3">
+        <label for="pg">666</label>
+        <div id="kerdes1"></div>
+
+
+        <h2>milyen szakmak vannak a pg ben?</h2>
+        <input type="checkbox" name="szakma" id="szakma1" value="szakma1">
+        <label for="szakma">pék</label><br>
+        
+        <input type="checkbox" name="szakma" id="szakma1" value="szakma2">
+        <label for="szakma">lakatos</label><br>
+        
+        <input type="checkbox" name="szakma" id="szakma1" value="szakma3">
+        <label for="szakma">karosszeriavamos</label><br>
+        
+        <input type="checkbox" name="szakma" id="szakma1" value="szakma4">
+        <label for="szakma">infos</label><br>
+        <div id="kerdes2"></div>
+
+
+
+
+        <h2>hogy hivják a bufest</h2>
+        <input type="text" name="bandi" id="bandi"><br>
+        <div id="kerdes3"></div>
+
+        <h2>Mennyire aszereted a pgt</h2>
+        <input type="range" name="szeret" id="szeret" min="1" max="10"><br>
+        <div id="kerdes4"></div><br>
+
+        <h2>kedvenc tanar</h2>
+        <select name="tanar" id="tamar">
+            <option value="juhasz"> juhasz sazbolcs</option><br>
+            <option value="simon"> simon gabor</option><br>
+            <option value="havas"> havas attila</option><br>
+        </select>
+        <div id="kerdes5"></div>
+
+
+        <h2>milyen szinu a pg</h2>
+        <input type="color" name="szin" id="szin">
+        <div id="kerdes6"></div>
+        <input type="submit" value="kesz">
+        </form>
+
+        <script>
+            let url = window.location.search;
+            if(url.includes("?"))
+            {
+                let valaszok = url.split("?")[1];
+                let kulonvalaszok =  valaszok.split("&");
+                if (kulonvalaszok[0].split("=")[1] == "pg2"){
+                    document.getElementById("kerdes1").innerHTML = "Helyes!"
+
+                }
+                else{
+                    document.getElementById("kerdes1").innerHTML = "Helytelem!"
+                }
+
+                let i = 1;
+                let jok = 0;
+
+                
+
+                while(kulonvalaszok[i].startsWith("szakma")){
+                    console.log(valaszok[i]);
+                    if(kulonvalaszok[i].split("=")[1] == "szakma4"){
+                        jok++;
+                    }
+                    i++;
+                }
+
+                if(jok == 2){
+                    document.getElementById("kerdes2").innerHTML = "Helyes!";
+                }
+                else{
+                    document.getElementById("kerdes2").innerHTML = "Helytelem!";
+                }
+               
+                i++;
+
+                if(kulonvalaszok[i].split("=")[1] == "bandi" ){
+                    document.getElementById("kerdes3").innerHTML = "Helyes!";
+                }
+                else{
+                    document.getElementById("kerdes3").innerHTML = "Helytelem!";
+                }
+
+
+                i++;
+                document.getElementById("kerdes4").innerHTML = "te" + kulonvalaszok[i].split("=")[1] +" es szinten szereted a pg-t!";
+
+                i++;
+                document.getElementById("kerdes5").innerHTML = " kedvenc info tanarod:" + kulonvalaszok[i].split("=")[1] ;
+
+                i++;
+
+                let szin = kulonvalaszok[i].split("=")[1];
+                szin = szin.replace("%23", "#");
+                document.getElementById("body").style = "background color: " + szin + ";";
+            }
+            
+        </script>
+</body>
+</html>
